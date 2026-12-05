@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="bg" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Цвета Дойнова — Живот и психология в червено</title>
+<meta name="description" content="Цвета Дойнова — „Красотата е моя култ“. Интерактивен дигитален портрет: живот и психология в червено.">
+<meta name="theme-color" content="#0b0407">
+<link rel="canonical" href="https://deyan80.github.io/tsveta-ring/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Цвета Дойнова">
+<meta property="og:title" content="Цвета Дойнова — Живот и психология в червено">
+<meta property="og:description" content="Красотата е моя култ. Влез в света на Цвета — интерактивен дигитален портрет в червено.">
+<meta property="og:url" content="https://deyan80.github.io/tsveta-ring/">
+<meta property="og:image" content="https://deyan80.github.io/tsveta-ring/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Цвета Дойнова в червена шапка и ръкавици с червена чаша">
+<meta property="og:locale" content="bg_BG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Цвета Дойнова — Живот и психология в червено">
+<meta name="twitter:description" content="Красотата е моя култ.">
+<meta name="twitter:image" content="https://deyan80.github.io/tsveta-ring/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0407'/%3E%3Ctext x='32' y='44' font-size='30' text-anchor='middle' fill='%23e0132e' font-family='Georgia,serif'%3E%D0%A6%D0%94%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b0407;--bg2:#15080c;--fg:#f7efe9;--mut:#c9b6b4;--gold:#e9c98a;--rose:#ff4960;--red:#e0132e;--line:rgba(255,255,255,.16);--glass:rgba(255,255,255,.07);--shadow:0 30px 80px rgba(0,0,0,.65);--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--fh:82vh;--fw:46vw}
+@supports(height:1svh){:root{--fh:82svh}}
+[data-theme=light]{--bg:#fbf4f1;--bg2:#f2e4df;--fg:#2a0d12;--mut:#6e4e52;--gold:#8a5f1c;--rose:#c4102a;--red:#c4102a;--line:rgba(60,10,20,.18);--glass:rgba(255,255,255,.7);--shadow:0 30px 70px rgba(120,20,40,.28)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:300;overflow-x:clip;-webkit-tap-highlight-color:transparent;transition:background .5s,color .5s}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+em{font-style:italic;color:var(--rose)}
+/* header */
+.bar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;pointer-events:none}
+.bar>*{pointer-events:auto}
+.logo{font:600 20px var(--serif);letter-spacing:.02em;width:44px;height:44px;display:flex;align-items:center;justify-content:center;white-space:nowrap;border-radius:50%;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.logo i{font-style:normal;color:var(--rose)}
+.tools{display:flex;gap:8px}
+.tb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:12px;font-weight:600;letter-spacing:.05em;transition:transform .25s,border-color .25s,background .25s}
+.tb:hover{transform:translateY(-2px) scale(1.06);border-color:var(--rose)}
+.tb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tb.off .slash{display:block}.tb .slash{display:none}
+.prog{position:fixed;left:0;right:0;top:0;height:2px;z-index:70;pointer-events:none}
+.prog i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--red),var(--gold))}
+/* gate */
+#gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;padding:24px;color:#f7efe9;background:#0b0407;clip-path:circle(150% at 50% 50%);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}
+#gate.open{clip-path:circle(0% at 50% 50%);pointer-events:none}
+.gate-bg{position:absolute;inset:-6%;background:url(t08.webp) center/cover;filter:blur(24px) brightness(.45) saturate(1.3);transform:scale(1.1)}
+.gate-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;max-width:560px}
+.gname{font:600 clamp(48px,13vw,98px)/.95 var(--serif);background:linear-gradient(100deg,#fff 20%,#ff4960 45%,#e9c98a 60%,#fff 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+.kick{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.gsub{font-size:14px;line-height:1.7;color:#dccfc9;max-width:36ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 30px;border-radius:99px;font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--rose);color:var(--fg);background:var(--glass);transition:transform .3s,box-shadow .3s,background .3s;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 40px -8px var(--red)}
+.btn.gold{background:linear-gradient(120deg,#9c0f22,#e0132e 50%,#9c0f22);color:#fff;border-color:transparent}
+.lnk{font-size:12px;letter-spacing:.12em;color:#d6c8c2;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 12px}
+/* hero */
+.hero{position:relative;height:100vh;height:100svh;min-height:640px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 16px 26px;overflow:hidden;isolation:isolate;background:radial-gradient(60% 46% at 50% 34%,rgba(224,19,46,.26),transparent 70%),radial-gradient(40% 40% at 12% 85%,rgba(233,201,138,.12),transparent 70%),radial-gradient(40% 40% at 92% 70%,rgba(255,73,96,.12),transparent 70%),var(--bg)}
+#sparks{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.ring-wrap{position:absolute;left:0;right:0;top:8svh;height:46svh;perspective:1300px;perspective-origin:50% 42%;z-index:1;touch-action:pan-y;cursor:grab;transform:translateY(calc(var(--hp,0)*-7vh)) scale(calc(1 - var(--hp,0)*.12))}
+.ring-wrap:active{cursor:grabbing}
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;--w:clamp(120px,22vw,200px);--rad:calc(var(--w)*2)}
+.card{position:absolute;display:block;width:var(--w);height:calc(var(--w)*1.3333);left:calc(var(--w)/-2);top:calc(var(--w)*-.6667);transform:rotateY(calc(var(--i)*32.7273deg)) translateZ(var(--rad));backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;overflow:hidden;border:1px solid rgba(255,73,96,.6);box-shadow:0 16px 44px rgba(0,0,0,.55),0 0 26px rgba(224,19,46,.18)}
+.card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+.hero-txt{position:relative;z-index:3;text-align:center;transform:translateY(calc(var(--hp,0)*5vh));opacity:calc(1 - var(--hp,0)*1.2)}
+.hero .kick{margin-bottom:10px}
+.name{font:600 clamp(46px,11.5vw,128px)/.95 var(--serif);letter-spacing:.01em}
+.name span{display:inline-block;opacity:0;background:linear-gradient(100deg,var(--fg) 25%,var(--rose) 45%,var(--gold) 55%,var(--fg) 75%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+body.go .name span{animation:nm 1.5s cubic-bezier(.2,.8,.2,1) forwards,shine 8s linear 1.5s infinite}
+body.go .name span+span{animation-delay:.25s,1.75s}
+.sub{margin:14px auto 0;font-size:clamp(13px,1.3vw,16px);color:var(--mut);max-width:46ch;line-height:1.7}
+.cue{display:inline-grid;place-items:center;margin-top:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);animation:bob 2.2s ease-in-out infinite}
+.cue svg{width:18px;height:18px;stroke:var(--rose);fill:none;stroke-width:1.6;stroke-linecap:round}
+@keyframes nm{from{opacity:0;transform:translateY(40px) scale(.96);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
+@keyframes shine{to{background-position:-260% 0}}
+@keyframes bob{50%{transform:translateY(7px)}}
+/* scenes */
+.scene{position:relative;height:200vh;height:200svh;--p:0;--r:clamp(0,calc(var(--p)*3),1);--t3:clamp(0,calc((var(--p) - .02)*5),1);--t:clamp(0,calc((var(--p) - .08)*4),1);--t2:clamp(0,calc((var(--p) - .16)*4),1);overflow:clip;background:var(--bg);transition:background .5s}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:4vw;padding:0 6vw}
+.bgfx{position:absolute;inset:0;background:radial-gradient(55% 55% at 72% 45%,color-mix(in srgb,var(--tint) 30%,transparent),transparent 70%),radial-gradient(40% 40% at 10% 90%,color-mix(in srgb,var(--tint) 18%,transparent),transparent 70%)}
+.flip .fw{order:2}.flip .copy{order:1}
+.fw{position:relative;justify-self:center;aspect-ratio:var(--ar);height:min(var(--fh),calc(var(--fw)/var(--ar)));z-index:2}
+.fw::before{content:"";position:absolute;inset:0;border-radius:22px;box-shadow:var(--shadow);opacity:var(--r)}
+.frame{position:absolute;inset:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+.scene.vis .frame{will-change:clip-path,transform}
+.ph{position:absolute;inset:0;transform:perspective(900px) rotateX(var(--ty,0deg)) rotateY(var(--tx,0deg));transition:transform .25s ease-out;transform-style:flat}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(calc(1.2 - var(--r)*.14 + var(--p)*.05)) translateY(calc((var(--p) - .5)*-2%))}
+.ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.34),transparent 46%);opacity:var(--glow,0);transition:opacity .35s}
+.frame:hover{--glow:.8}.frame.tap{--glow:1}
+.copy{position:relative;z-index:3;max-width:480px;justify-self:center}
+.copy .k{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;opacity:var(--t3);transform:translateY(calc((1 - var(--t3))*20px))}
+.copy h2{font:600 clamp(30px,4.2vw,62px)/1.04 var(--serif);margin-bottom:20px}
+.copy p{font-size:clamp(14px,1.25vw,17px);line-height:1.85;color:var(--mut);opacity:var(--t2);transform:translateY(calc((1 - var(--t2))*24px))}
+.num{position:absolute;right:3vw;bottom:3vh;font:600 clamp(90px,15vw,230px)/1 var(--serif);color:transparent;-webkit-text-stroke:1px var(--line);opacity:var(--t3);pointer-events:none;z-index:1}
+.flip .num{right:auto;left:3vw}
+.bgword{position:absolute;left:4vw;top:50%;white-space:nowrap;font:600 22vw/1 var(--serif);color:transparent;-webkit-text-stroke:1px var(--line);transform:translate3d(calc(var(--p)*-38%),-50%,0);pointer-events:none;z-index:1;opacity:.8}
+/* text effects */
+.tx-rise h2{opacity:var(--t);transform:translateY(calc((1 - var(--t))*50px));filter:blur(calc((1 - var(--t))*10px))}
+.tx-track h2{opacity:var(--t);letter-spacing:calc((1 - var(--t))*.3em)}
+.tx-wipe h2{clip-path:inset(0 calc((1 - var(--t))*100%) 0 0);transform:translateX(calc((1 - var(--t))*-30px))}
+.tx-neon h2{opacity:calc(.12 + var(--t)*.88);text-shadow:0 0 calc(var(--t)*26px) var(--tint),0 0 calc(var(--t)*60px) var(--tint)}
+.tx-flip h2{opacity:var(--t);transform:perspective(600px) rotateX(calc((1 - var(--t))*-80deg));transform-origin:50% 100%}
+.tx-slide h2{opacity:var(--t);transform:translateX(calc((1 - var(--t))*90px))}
+.tx-shine h2{opacity:calc(.2 + var(--t)*.8);background-image:linear-gradient(100deg,var(--fg) 42%,var(--gold) 50%,var(--fg) 58%);background-size:260% 100%;background-position:calc(110% - var(--p)*220%) 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.tx-shine h2 em{color:inherit;-webkit-text-fill-color:transparent}
+.tx-frost h2{opacity:var(--t);transform:scale(calc(.9 + var(--t)*.1));filter:blur(calc((1 - var(--t))*8px))}
+.tx-type h2{clip-path:inset(0 calc((1 - var(--t))*100%) 0 0)}
+.tx-split h2{opacity:var(--t);transform:translateX(calc((1 - var(--t))*-60px))}
+.tx-split h2 em{display:block;transform:translateX(calc((1 - var(--t))*120px))}
+.tx-pop h2{opacity:var(--t);transform:scale(calc(.5 + var(--t)*.5)) rotate(calc((1 - var(--t))*-8deg));transform-origin:0 50%}
+/* scene types */
+.curtain .frame{clip-path:inset(0 calc((1 - var(--r))*50%) round 22px)}
+.mirror .frame{clip-path:inset(calc((1 - var(--r))*50%) 0 round 22px)}
+.mirror .frame::after{content:"";position:absolute;inset:-30%;z-index:3;pointer-events:none;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%);transform:translateX(calc(-80% + var(--p)*220%))}
+.mo{position:absolute;inset:0;display:grid;grid-template:repeat(7,1fr)/repeat(7,1fr)}
+.mc{display:block;background-image:var(--img);background-size:700% 700%;background-repeat:no-repeat;background-position:calc(var(--cx)*100%/6) calc(var(--cy)*100%/6);--c:clamp(0,calc(var(--r)*1.8 - var(--d)),1);opacity:var(--c);transform:translate(calc((1 - var(--c))*var(--x)),calc((1 - var(--c))*var(--y))) rotate(calc((1 - var(--c))*var(--rot))) scale(calc(.5 + var(--c)*.52))}
+.sweep .frame{clip-path:polygon(0 0,calc(var(--r)*140%) 0,calc(var(--r)*140% - 40%) 100%,0 100%)}
+.spot .frame{background:#000;--rad:calc(10% + clamp(0,calc((var(--p) - .22)*3.2),1)*110%);--sx:calc(20% + clamp(0,calc(var(--p)*4),1)*55% - clamp(0,calc((var(--p) - .25)*4),1)*25%)}
+.spot .ph{-webkit-mask-image:radial-gradient(circle at var(--sx) 42%,#000 var(--rad),transparent calc(var(--rad) + 22%));mask-image:radial-gradient(circle at var(--sx) 42%,#000 var(--rad),transparent calc(var(--rad) + 22%))}
+.card3d .fw{perspective:1200px}
+.card3d .frame{transform:rotateY(calc((1 - var(--r))*-75deg)) rotateX(calc((1 - var(--r))*18deg)) translateZ(calc((1 - var(--r))*-300px));opacity:calc(.1 + var(--r)*.9)}
+.pt{position:absolute;left:var(--bx);bottom:-12vh;width:30px;height:38px;border-radius:80% 0 80% 0;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.45),transparent 40%),var(--c);transform:translate3d(0,calc(var(--p)*var(--sp)*-130vh),0) rotate(calc(var(--p)*var(--sp)*420deg));z-index:1;opacity:.9}
+.gold .ph{clip-path:inset(calc((1 - var(--r))*100%) 0 0 0)}
+.gold .frame{border-color:transparent}
+.gb{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.gb rect{fill:none;stroke:url(#gg);stroke-width:7;pathLength:1;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--r))}
+.iris .frame{clip-path:circle(calc(var(--r)*75%) at 50% 42%);background:#000}
+.grain{position:absolute;inset:-50%;z-index:3;pointer-events:none;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .6s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+.bls{position:absolute;inset:0;display:flex;background:#000}
+.bl{flex:1;background-image:var(--img);background-size:800% 100%;background-repeat:no-repeat;background-position:calc(var(--k)*100%/7) 0;transform-origin:50% var(--o);transform:scaleY(clamp(0,calc(var(--r)*2.4 - var(--d)),1))}
+.scene.vis .gl,.scene.vis .rp{animation-play-state:running}
+.gl{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:tw 2.6s ease-in-out infinite;animation-delay:var(--dl);animation-play-state:paused;opacity:0;z-index:1;filter:drop-shadow(0 0 6px #fff)}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(60deg)}}
+.sun .frame{transform:scale(calc(.85 + var(--r)*.15))}
+.sunov{position:absolute;inset:0;z-index:3;background:radial-gradient(circle at 70% 20%,#fff,#ffd9b0 40%,#ff9c7a);opacity:calc(1 - var(--r));pointer-events:none}
+#motes{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.tide .frame{clip-path:circle(calc(var(--r)*80%) at 50% 50%)}
+.rp{position:absolute;left:50%;top:50%;width:30vmin;height:30vmin;margin:-15vmin 0 0 -15vmin;border-radius:50%;border:1px solid var(--tint);opacity:0;animation:rpl 6s ease-out infinite;animation-delay:var(--dl);animation-play-state:paused;z-index:0}
+@keyframes rpl{0%{transform:scale(.3);opacity:.7}100%{transform:scale(4.2);opacity:0}}
+/* phone / reel */
+.phone .pin{overflow:hidden}
+.ph-wrap{justify-self:center;perspective:1300px;z-index:2}
+.dev{position:relative;width:min(290px,70vw,calc(var(--fh)*.5625));aspect-ratio:9/16;border-radius:34px;border:8px solid #15151a;background:#000;overflow:hidden;box-shadow:var(--shadow),0 0 0 1px var(--line),0 0 60px rgba(224,19,46,.25);transform:rotateY(calc((1 - var(--r))*70deg + (var(--p) - .6)*10deg)) rotateX(calc((1 - var(--r))*12deg)) scale(calc(.7 + var(--r)*.3));opacity:calc(.2 + var(--r)*.8);container-type:inline-size;cursor:pointer}
+.dev video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cap{position:absolute;left:4%;right:4%;bottom:4.5%;text-align:center;font:600 20px/1.12 var(--serif);font-size:8.1cqw;color:#faf2ec;text-shadow:0 2px 10px rgba(0,0,0,.9);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;pointer-events:none;min-height:2.3em;display:flex;align-items:flex-start;justify-content:center}
+.cap.on{opacity:1;transform:none}
+.outro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqw;text-align:center;opacity:0;transition:opacity .7s;pointer-events:none;color:#faf2ec;font-family:var(--serif);padding-bottom:6%}
+.outro.on{opacity:1}
+.outro small{font:600 3.1cqw/1.2 'Montserrat',sans-serif;letter-spacing:.22em;color:#e9c98a;margin-bottom:4cqw}
+.outro b{font:600 14.4cqw/.95 var(--serif)}
+.outro b em{display:block;color:#ec283e}
+.outro i{margin-top:5cqw;font:italic 500 6.2cqw/1 var(--serif)}
+.pp{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .3s}
+.pp i{width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;border:1px solid rgba(255,255,255,.5)}
+.pp svg{width:26px;height:26px;fill:#fff;margin-left:3px}
+.dev.paused .pp{opacity:1}
+/* sections */
+.sec{position:relative;padding:14vh 6vw;background:var(--bg);overflow:clip}
+.sec h2{font:600 clamp(34px,5.4vw,76px)/1.04 var(--serif);margin-bottom:22px}
+.lead{font-size:clamp(14px,1.4vw,19px);line-height:1.85;color:var(--mut);max-width:60ch}
+.wrap{max-width:1180px;margin:0 auto}
+.rv{opacity:0;transform:translateY(40px) scale(.97);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.rv.in{opacity:1;transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.chip{padding:14px 22px;border-radius:99px;border:1px solid var(--line);background:var(--glass);font-size:14px;font-weight:400;transition:transform .3s,border-color .3s,box-shadow .3s;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.chip:hover{transform:translateY(-4px) rotate(-1.2deg);border-color:var(--rose);box-shadow:0 12px 34px -12px var(--red)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:40px}
+.st{padding:30px 24px;border-radius:24px;border:1px solid var(--line);background:var(--glass);text-align:center;position:relative;overflow:hidden}
+.st .n{font:600 clamp(48px,6vw,78px)/1 var(--serif);background:linear-gradient(120deg,var(--rose),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.st .l{margin-top:10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.band{overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);padding:18px 0;white-space:nowrap}
+.band div{display:inline-flex;gap:44px;padding-right:44px;animation:mq 38s linear infinite;font:italic 500 clamp(22px,3vw,38px)/1 var(--serif);color:var(--mut)}
+.band span b{color:var(--rose);font-style:normal;margin-left:44px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.quote{text-align:center;background:radial-gradient(60% 70% at 50% 50%,rgba(224,19,46,.16),transparent 70%),var(--bg2)}
+.quote blockquote{font:500 clamp(28px,5.2vw,66px)/1.2 var(--serif);max-width:22ch;margin:0 auto}
+.quote blockquote em{display:block}
+.quote cite{display:block;margin-top:26px;font-style:normal;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:start}
+.two .lead+.lead{margin-top:18px}
+.wave{display:block;width:100%;height:60px;margin-top:40px;opacity:.9}
+.wave path{fill:none;stroke:var(--red);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:6 10;animation:wv 14s linear infinite}
+.wave path+path{stroke:var(--gold);opacity:.6;animation-duration:20s;animation-direction:reverse}
+@keyframes wv{to{stroke-dashoffset:-320}}
+/* gallery */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:36px}
+.gi{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);cursor:zoom-in;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s;padding:0}
+.gi:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 24px 50px -18px var(--red)}
+.gi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
+.gi:hover img{transform:scale(1.08)}
+.gi::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.42),transparent 48%);opacity:0;transition:opacity .3s;pointer-events:none}
+.gi:hover::after{opacity:1}
+.live{font:600 clamp(34px,6vw,84px)/1.05 var(--serif);text-align:center;margin-top:60px}
+.live em{display:block}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:34px;text-align:left}
+.ic{display:block;padding:24px;border-radius:20px;border:1px solid var(--line);background:var(--glass);transition:transform .3s,border-color .3s,box-shadow .3s}
+.ic:hover{transform:translateY(-4px);border-color:var(--rose);box-shadow:0 14px 36px -14px var(--red)}
+.ic small{display:block;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.ic div{font:500 22px/1.25 var(--serif);word-break:break-word}
+.cta{text-align:center;background:radial-gradient(60% 60% at 50% 40%,rgba(224,19,46,.2),transparent 70%),var(--bg)}
+.cta .lead{margin:0 auto}
+.row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:34px}
+footer{padding:30px 6vw 40px;text-align:center;font-size:11px;letter-spacing:.14em;color:var(--mut);background:var(--bg);line-height:2}
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:125;display:none;align-items:center;justify-content:center;background:rgba(6,2,4,.94);touch-action:pan-y}
+#lb.show{display:flex}
+#lb img{max-width:92vw;max-height:84svh;max-height:84vh;border-radius:14px;box-shadow:0 30px 90px rgba(0,0,0,.8);animation:up .35s cubic-bezier(.2,.8,.2,1)}
+#lb .tb{position:absolute;color:#fff}
+#lb .lx{right:14px;top:calc(14px + env(safe-area-inset-top));font-size:26px}
+#lb .lp{left:12px;top:50%;margin-top:-22px}#lb .ln{right:12px;top:50%;margin-top:-22px}
+#lb .lc{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;letter-spacing:.2em;color:#d6c8c2}
+/* share sheet */
+.sheet{position:fixed;inset:0;z-index:120;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sheet.show{display:flex}
+.sin{position:relative;width:min(520px,100%);background:var(--bg2);color:var(--fg);border:1px solid var(--line);border-radius:26px 26px 0 0;padding:26px 22px calc(22px + env(safe-area-inset-bottom));animation:up .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sin h3{font:600 28px var(--serif);margin-bottom:18px}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px}
+.sh{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11px;color:var(--mut);min-height:44px;transition:transform .25s}
+.sh:hover{transform:translateY(-3px)}
+.sh i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font:600 18px/1 'Montserrat',sans-serif;font-style:normal;color:#fff}
+.sin .btn{width:100%;margin-top:20px}
+.xx{position:absolute;right:12px;top:12px;width:44px;height:44px;font-size:26px;border-radius:50%}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);z-index:130;padding:13px 22px;border-radius:99px;background:var(--bg2);color:var(--fg);border:1px solid var(--rose);font-size:13px;opacity:0;pointer-events:none;transition:.4s;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+/* touch fx */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+.rip{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;border:1.5px solid var(--rose);animation:rip .9s ease-out forwards}
+@keyframes rip{to{transform:scale(9);opacity:0}}
+.sp{position:absolute;width:11px;height:14px;margin:-6px;background:var(--rose);border-radius:80% 0 80% 0;animation:spk .95s ease-out forwards}
+@keyframes spk{to{transform:translate(var(--dx),var(--dy)) scale(.2) rotate(240deg);opacity:0}}
+/* mobile */
+@media(max-width:820px){
+:root{--fh:58vh;--fw:calc(100vw - 40px)}
+@supports(height:1svh){:root{--fh:58svh}}
+.pin{grid-template-columns:1fr;align-content:center;justify-items:center;row-gap:16px;padding:60px 20px 14px;gap:16px}
+.flip .fw,.flip .copy{order:0}
+.copy{text-align:center;max-width:520px}
+.copy .k{margin-bottom:8px}
+.copy h2{font-size:clamp(26px,7.4vw,36px);margin-bottom:10px}
+.copy p{font-size:13.5px;line-height:1.65}
+.num{display:none}
+.bgword{font-size:40vw}
+.sec{padding:11vh 20px}
+.ring-wrap{top:12svh;height:44svh}
+.hero{min-height:600px}
+.two{grid-template-columns:1fr;gap:18px}.live{margin-top:44px}
+.grid{grid-template-columns:repeat(2,1fr);gap:10px}
+#lb .lp,#lb .ln{top:auto;bottom:calc(14px + env(safe-area-inset-bottom));margin:0}
+}
+@media(max-width:820px) and (max-height:720px){:root{--fh:50vh}@supports(height:1svh){:root{--fh:50svh}}.copy p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+.sec.endcap{padding-bottom:6vh}
+</style>
+</head>
+<body class="lock">
+<div id="fx" aria-hidden="true"></div>
+<div class="prog"><i id="progBar"></i></div>
+
+<div id="gate" role="dialog" aria-label="Вход">
+  <div class="gate-bg"></div>
+  <div class="gate-in">
+    <p class="kick" data-en="Life and psychology in red">Живот и психология в червено</p>
+    <div class="gname" data-en="Tsveta Doynova">Цвета Дойнова</div>
+    <p class="gsub" data-en="Beauty is my cult. Drag the ring of light, touch the pictures, feel the red.">Красотата е моя култ. Завърти пръстена от светлина, докосни снимките, усети червеното.</p>
+    <button class="btn gold" id="enter" data-en="Enter with sound">Влез със звук</button>
+    <button class="lnk" id="enterQuiet" data-en="Enter without sound">Влез без звук</button>
+  </div>
+</div>
+
+<header class="bar">
+  <a class="logo" href="#top" aria-label="Начало">Ц<i>Д</i></a>
+  <div class="tools">
+    <button class="tb off" id="bMusic" aria-label="Музика" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="slash" d="M3 3l18 18"/></svg></button>
+    <button class="tb" id="bLang" aria-label="Превод на английски">EN</button>
+    <button class="tb" id="bTheme" aria-label="Светла / тъмна тема"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+    <button class="tb" id="bShare" aria-label="Сподели"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.5M8.3 13.2l7.4 4.5"/></svg></button>
+  </div>
+</header>
+
+<main>
+<section id="top" class="hero">
+  <canvas id="sparks"></canvas>
+  <div class="ring-wrap" id="ringWrap"><div class="ring" id="ring"></div></div>
+  <div class="hero-txt">
+    <p class="kick" data-en="Life and psychology in red">Живот и психология в червено</p>
+    <h1 class="name" data-en="<span>Tsveta</span> <span>Doynova</span>"><span>Цвета</span> <span>Дойнова</span></h1>
+    <p class="sub" data-en="Beauty is my cult — drag the ring, touch the light, scroll in.">Красотата е моя култ — плъзни пръстена, докосни светлината, потъни надолу.</p>
+    <a class="cue" href="#s1" aria-label="Надолу"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
+  </div>
+</section>
+<div id="scenes"></div>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <p class="kick rv" data-en="About me">За мен</p>
+    <h2 class="rv" style="--i:1" data-en="A life <em>in red</em>">Един живот <em>в червено</em></h2>
+    <div class="two">
+      <p class="lead rv" style="--i:2" data-en="Tsveta Doynova — a woman devoted to the cause of beauty, spiritual and visual. A personal signature and an individual presence.">Цвета Дойнова — една жена, обрекла себе си на каузата на красотата — духовната и визуалната. Личен почерк и индивидуално присъствие.</p>
+      <p class="lead rv" style="--i:3" data-en="In a world of reflections, I have chosen authenticity. A person’s main mission is to discover themselves, to declare it and defend it through time and challenges — and not to expect approval for who they are.">В свят на отражения съм избрала автентичност. Основната мисия на човека е да открие себе си, да го заяви и защити с времето и предизвикателствата и да не очаква одобрение за това, което е.</p>
+    </div>
+    <div class="stats">
+      <div class="st rv" style="--i:2"><div class="n" data-to="30">30+</div><div class="l" data-en="years of life and style in red">години живот и стил в червено</div></div>
+      <div class="st rv" style="--i:3"><div class="n" data-to="16">16+</div><div class="l" data-en="years as a psychologist">години като психолог</div></div>
+      <div class="st rv" style="--i:4"><div class="n">∞</div><div class="l" data-en="passion for beauty">страст към красотата</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div id="band"></div></div>
+
+<section class="sec" id="why" style="background:var(--bg2)">
+  <div class="wrap">
+    <p class="kick rv" data-en="Why red">Защо червено</p>
+    <h2 class="rv" style="--i:1" data-en="Because red <em>is me</em>">Защото червеното <em>съм АЗ</em></h2>
+    <p class="lead rv" style="--i:2" data-en="This is my personal early identification, since the age of six. Red is the strongest colour — the colour of truth, the colour of passion in its whole spectrum and its manifestations in life.">Това е моята лична ранна идентификация от шестгодишна възраст. Червеното е най-силният цвят — цвят на истината, цвят на страстта в целия ѝ спектър и проявления в живота.</p>
+    <div class="chips" id="chips"></div>
+    <svg class="wave" viewBox="0 0 800 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q50 6 100 30 T200 30 T300 30 T400 30 T500 30 T600 30 T700 30 T800 30"/><path d="M0 38 Q50 18 100 38 T200 38 T300 38 T400 38 T500 38 T600 38 T700 38 T800 38"/></svg>
+  </div>
+</section>
+
+<section class="sec quote" id="quote">
+  <div class="wrap">
+    <blockquote class="rv" data-en="“In a world of reflections <em>I have chosen authenticity.</em>”">„В свят на отражения <em>съм избрала автентичност.</em>“</blockquote>
+    <cite class="rv" style="--i:2">Цвета Дойнова</cite>
+  </div>
+</section>
+
+<section class="sec endcap" id="gallery">
+  <div class="wrap">
+    <p class="kick rv" data-en="Gallery">Галерия</p>
+    <h2 class="rv" style="--i:1" data-en="The moment <em>in red</em>">Моментът <em>в червено</em></h2>
+    <p class="lead rv" style="--i:2" data-en="Tap a photo for full size. Move your mouse or finger across it — feel the glint.">Кликни върху снимка за пълен размер. Премини с мишката или пръста — усети отблясъка.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+<div id="sceneEnd"></div>
+
+<section class="sec cta" id="contact">
+  <div class="wrap">
+    <p class="kick rv" data-en="Contact">Контакти</p>
+    <h2 class="rv" style="--i:1" data-en="Let’s <em>connect</em>">Нека <em>се свържем</em></h2>
+    <div class="info rv" style="--i:2">
+      <a class="ic" href="https://mental.free.bg/" target="_blank" rel="noopener"><small data-en="Official site">Официален сайт</small><div>mental.free.bg</div></a>
+      <a class="ic" href="https://www.facebook.com/t.doynova" target="_blank" rel="noopener"><small>Facebook</small><div>@t.doynova</div></a>
+      <a class="ic" href="mailto:t.doynova@mail.bg"><small>Email</small><div>t.doynova@mail.bg</div></a>
+    </div>
+    <div class="row rv" style="--i:3">
+      <button class="btn gold" id="bShare2" data-en="Share the page">Сподели страницата</button>
+    </div>
+    <p class="live rv" style="--i:4" data-en="Beauty is <em>my cult.</em>">Красотата е <em>моя култ.</em></p>
+  </div>
+</section>
+</main>
+<footer><span data-en="© 2026 TSVETA DOYNOVA">© 2026 ЦВЕТА ДОЙНОВА</span><br><span data-en="Photos: Kalin London (where credited)">Снимки: Kalin London (където е отбелязано)</span></footer>
+
+<div id="lb" role="dialog" aria-label="Снимка" aria-modal="true">
+  <button class="tb lx" id="lbX" aria-label="Затвори">×</button>
+  <button class="tb lp" id="lbP" aria-label="Предишна"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="tb ln" id="lbN" aria-label="Следваща"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <img id="lbI" alt="" decoding="async">
+  <div class="lc" id="lbC"></div>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-label="Споделяне">
+  <div class="sin">
+    <button class="xx tb" id="bClose" aria-label="Затвори">×</button>
+    <h3 data-en="Share">Сподели</h3>
+    <div class="sg" id="sg"></div>
+    <button class="btn gold" id="bCopy" data-en="Copy link">Копирай линка</button>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>s.replace(/"/g,'&quot;');
+const HOME='https://deyan80.github.io/tsveta-ring/';
+const SITE=/^https?:/.test(location.protocol)?location.href.split('#')[0]:HOME;
+const OG=HOME+'og.jpg';
+
+/* ---------- content (photo n = s0n.webp / t0n.webp) ---------- */
+const SC=[
+{n:8,type:'curtain',ar:.7043,tint:'#e0132e',flip:0,tx:'rise',alt:'Цвета Дойнова в червена шапка и ръкавици с червена чаша',
+ k:['01 · Култът','01 · The cult'],t:['Красотата е <em>моя култ</em>','Beauty is <em>my cult</em>'],p:['Модел в червено, защото красотата е изкуство. Една жена, обрекла себе си на каузата на красотата — духовната и визуалната.','A model in red, because beauty is art. One woman devoted to the cause of beauty — spiritual and visual.']},
+{n:1,type:'sweep',ar:.6665,tint:'#d4152b',flip:1,tx:'wipe',word:'АЗ',alt:'Цвета Дойнова в червена рокля в светъл интериор',
+ k:['02 · Идентичност','02 · Identity'],t:['Червеното <em>съм АЗ</em>','Red <em>is who I am</em>'],p:['Моята лична ранна идентификация от шестгодишна възраст. Червеното за мен не е цвят — то е идентифициране и смисъл.','My personal early identification since the age of six. For me red is not a colour — it is identification and meaning.']},
+{n:2,type:'gold',ar:.8536,tint:'#c8102e',flip:0,tx:'shine',word:'ИСТИНА',alt:'Цвета Дойнова в дълга червена рокля сред рози',
+ k:['03 · Истината','03 · Truth'],t:['Цветът на <em>истината</em>','The colour of <em>truth</em>'],p:['Най-силният цвят — цвят на истината, цвят на страстта в целия ѝ спектър и проявления в живота.','The strongest colour — the colour of truth, the colour of passion in its whole spectrum and its manifestations in life.']},
+{n:3,type:'mirror',ar:.8348,tint:'#b9c0c8',flip:1,tx:'type',alt:'Цвета Дойнова пред огледало',
+ k:['04 · Автентичност','04 · Authenticity'],t:['В свят на отражения — <em>автентичност</em>','In a world of reflections — <em>authenticity</em>'],p:['Личен почерк и индивидуално присъствие. В свят на отражения съм избрала автентичност.','A personal signature and an individual presence. In a world of reflections, I have chosen authenticity.']},
+{n:4,type:'spot',ar:.6665,tint:'#e0462c',flip:0,tx:'neon',alt:'Цвета Дойнова в червено сред руини с графити',
+ k:['05 · Контраст','05 · Contrast'],t:['Контрастът е <em>моята същност</em>','Contrast is <em>my essence</em>'],p:['Червено сред руини — защото контрастът е моята същност и моето изкуство.','Red amid ruins — because contrast is my essence and my art.']},
+{n:5,type:'mosaic',ar:.8085,tint:'#ff4960',flip:1,tx:'track',alt:'Цвета Дойнова — портрет в червено и розово',
+ k:['06 · Посока','06 · Direction'],t:['Посока и <em>вдъхновение</em>','Direction and <em>inspiration</em>'],p:['Посока и вдъхновение в един свят на разруха и ниски стойности.','Direction and inspiration in a world of ruin and low values.']},
+{n:6,type:'sun',ar:.7641,tint:'#ff6f86',flip:0,tx:'frost',alt:'Цвета Дойнова в рози при залез',
+ k:['07 · Страст','07 · Passion'],t:['Страст във <em>всичките ѝ проявления</em>','Passion in <em>all its forms</em>'],p:['Цветът на страстта в целия ѝ спектър — от нежното розово до най-дълбокото червено.','The colour of passion across its whole spectrum — from tender pink to the deepest red.']},
+{n:7,type:'blinds',ar:.7502,tint:'#e0132e',flip:1,tx:'split',alt:'Цвета Дойнова с червени очила и пайети',
+ k:['08 · Стил','08 · Style'],t:['30+ години <em>живот и стил в червено</em>','30+ years of <em>life and style in red</em>'],p:['Един живот в червено — личен почерк, който не търси одобрение, а присъствие.','A life in red — a personal signature that seeks not approval, but presence.']},
+{n:9,type:'card3d',ar:1.1562,tint:'#e8576a',flip:0,tx:'flip',alt:'Цвета Дойнова в червена рокля на горски път',
+ k:['09 · Психология','09 · Psychology'],t:['16+ години <em>психолог</em>','16+ years as <em>a psychologist</em>'],p:['Животът и психологията вървят заедно: красотата е духовна, преди да е визуална.','Life and psychology walk together: beauty is spiritual before it is visual.']},
+{n:10,type:'tide',ar:.9872,tint:'#ff3b2f',flip:1,tx:'pop',word:'МАК',alt:'Цвета Дойнова в поле с червени макове',
+ k:['10 · Безкрайност','10 · Infinity'],t:['Безкрайна <em>страст към красотата</em>','Endless <em>passion for beauty</em>'],p:['Красотата е моя култ — безкрайна страст, която не очаква одобрение.','Beauty is my cult — an endless passion that does not wait for approval.']},
+{n:11,type:'iris',ar:1.5004,tint:'#4a7a3a',flip:0,tx:'slide',alt:'Цвета Дойнова в червена рокля на мек мъх край горски път',
+ k:['11 · Мисия','11 · Mission'],t:['Да откриеш <em>себе си</em>','To find <em>yourself</em>'],p:['Основната мисия на човека е да открие себе си, да го заяви и защити с времето и предизвикателствата — и да не очаква одобрение за това, което е.','A person’s main mission is to discover themselves, to declare it and defend it through time and challenges — and not to expect approval for who they are.']}
+];
+const END={type:'phone',tint:'#e0132e',flip:1,tx:'rise',k:['12 · Филмът','12 · The film'],t:['Червеното <em>в движение</em>','Red <em>in motion</em>'],p:['Кратък филм от нейните снимки — половин минута красота, контраст и страст.','A short film from her photographs — half a minute of beauty, contrast and passion.']};
+const ID=n=>String(n).padStart(2,'0');
+const CHIPS=[['Червеното за мен не е цвят — то е идентифициране и смисъл','For me red is not a colour — it is identification and meaning'],['Посока и вдъхновение в един свят на разруха и ниски стойности','Direction and inspiration in a world of ruin and low values'],['Модел в червено, защото красотата е изкуство','A model in red, because beauty is art']];
+$('#chips').innerHTML=CHIPS.map((c,i)=>`<span class="chip rv" style="--i:${i}" data-en="${esc(c[1])}">${c[0]}</span>`).join('');
+const BANDW=[['ЧЕРВЕНО','RED'],['КРАСОТАТА Е МОЯ КУЛТ','BEAUTY IS MY CULT'],['АВТЕНТИЧНОСТ','AUTHENTICITY'],['КОНТРАСТ','CONTRAST'],['СТРАСТ','PASSION'],['ПСИХОЛОГИЯ','PSYCHOLOGY']];
+const bandH=BANDW.map(w=>`<span data-en="${w[1]}">${w[0]}<b>◆</b></span>`).join('');
+$('#band').innerHTML=bandH+bandH;
+$('#grid').innerHTML=SC.map((s,i)=>`<button class="gi rv" style="--i:${i%4}" data-i="${i}" aria-label="${esc(s.alt)}"><img src="t${ID(s.n)}.webp" alt="${esc(s.alt)}" loading="lazy" decoding="async" width="300" height="400"></button>`).join('');
+
+/* ---------- build scenes ---------- */
+const PET=[['6%','#d4152b',.7],['16%','#ff4960',1.1],['80%','#a50f24',.9],['90%','#ff8a9a',.6],['70%','#e0132e',1.3],['30%','#ff6f86',.55]];
+function frameInner(s){
+  const img=`<img src="s${ID(s.n)}.webp" alt="${esc(s.alt||'')}" loading="lazy" decoding="async">`;
+  switch(s.type){
+    case 'mosaic':{let h='';for(let y=0;y<7;y++)for(let x=0;x<7;x++)h+=`<i class="mc" style="--cx:${x};--cy:${y};--d:${(Math.random()*.8).toFixed(2)};--x:${(Math.random()*240-120)|0}px;--y:${(Math.random()*240-120)|0}px;--rot:${(Math.random()*90-45)|0}deg"></i>`;
+      return `<div class="ph" role="img" aria-label="${esc(s.alt)}"><div class="mo">${h}</div></div>`}
+    case 'blinds':{let h='';for(let k=0;k<8;k++)h+=`<i class="bl" style="--k:${k};--d:${(k*.14).toFixed(2)};--o:${k%2?'0%':'100%'}"></i>`;
+      return `<div class="ph" role="img" aria-label="${esc(s.alt)}"><div class="bls">${h}</div></div>`}
+    case 'gold':{const w=Math.round(s.ar*1000);return `<div class="ph">${img}</div><svg class="gb" viewBox="0 0 ${w} 1000" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a8"/><stop offset=".5" stop-color="#b98a35"/><stop offset="1" stop-color="#f6e2a8"/></linearGradient></defs><rect x="14" y="14" width="${w-28}" height="972" rx="18" pathLength="1"/></svg>`}
+    case 'sun':return `<div class="ph">${img}</div><div class="sunov"></div>`;
+    case 'iris':return `<div class="ph">${img}</div><div class="grain"></div>`;
+    default:return `<div class="ph">${img}</div>`;
+  }
+}
+const PLAY='<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>';
+function buildScene(s,i,host){
+  const n=i+1,sec=document.createElement('section');
+  sec.className=`scene ${s.type} tx-${s.tx}${s.flip?' flip':''}`;sec.id='s'+n;sec.dataset.type=s.type;
+  sec.style.setProperty('--tint',s.tint);if(s.ar)sec.style.setProperty('--ar',s.ar);
+  if(s.n&&(s.type==='mosaic'||s.type==='blinds'))sec.dataset.bg=`s${ID(s.n)}.webp`;
+  let extra='';
+  if(s.word)extra+=`<div class="bgword" aria-hidden="true">${s.word}</div>`;
+  if(s.type==='card3d')extra+=PET.map(b=>`<i class="pt" style="--bx:${b[0]};--c:${b[1]};--sp:${b[2]}"></i>`).join('');
+  if(s.type==='sun')extra+='<canvas id="motes"></canvas>';
+  if(s.type==='tide'){for(let r=0;r<3;r++)extra+=`<i class="rp" style="--dl:${r*2}s"></i>`;for(let g=0;g<12;g++)extra+=`<i class="gl" style="--x:${(Math.random()*92+2)|0}%;--y:${(Math.random()*90+4)|0}%;--s:${(10+Math.random()*16)|0}px;--dl:${(Math.random()*2.6).toFixed(2)}s"></i>`}
+  const media=s.type==='phone'
+    ?`<div class="ph-wrap"><div class="dev" id="dev"><video id="reel" src="reel.mp4" poster="reel-poster.jpg" muted loop playsinline preload="none" aria-label="Кратък филм"></video><div class="cap" id="cap"></div><div class="outro" id="outro"><small data-en="LIFE AND PSYCHOLOGY IN RED">ЖИВОТ И ПСИХОЛОГИЯ В ЧЕРВЕНО</small><b data-en="Tsveta<em>Doynova</em>">Цвета<em>Дойнова</em></b><i data-en="Beauty is my cult">Красотата е моя култ</i></div><div class="pp"><i>${PLAY}</i></div></div></div>`
+    :`<div class="fw"><div class="frame">${frameInner(s)}</div></div>`;
+  sec.innerHTML=`<div class="pin"><div class="bgfx"></div>${extra}<div class="num" aria-hidden="true">${ID(n)}</div>${media}<div class="copy"><div class="k" data-en="${esc(s.k[1])}">${s.k[0]}</div><h2 data-en="${esc(s.t[1])}">${s.t[0]}</h2><p data-en="${esc(s.p[1])}">${s.p[0]}</p></div></div>`;
+  host.appendChild(sec);
+}
+SC.forEach((s,i)=>buildScene(s,i,$('#scenes')));
+buildScene(END,SC.length,$('#sceneEnd'));
+
+/* ---------- hero ring ---------- */
+const ring=$('#ring');
+ring.innerHTML=SC.map((s,i)=>`<a class="card" href="#s${i+1}" style="--i:${i}" aria-label="Снимка ${i+1}"><img src="t${ID(s.n)}.webp" alt="" decoding="async"></a>`).join('');
+let ang=0,vel=0,drag=false,lx=0,moved=0,auto=RM?0:.13;
+const rw=$('#ringWrap');
+rw.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;moved=0;vel=0});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(dx);ang+=dx*.35;vel=dx*.35});
+addEventListener('pointerup',()=>{drag=false});addEventListener('pointercancel',()=>{drag=false});
+rw.addEventListener('click',e=>{if(moved>6)e.preventDefault()},true);
+
+/* ---------- audio: warm minor pads + bells + soft heartbeat ---------- */
+const Aud=(()=>{let c,bus,master,on=false,timers=[],idx=0,last=0;
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+const PROG=[[45,52,60,64,71],[41,48,57,60,64],[48,55,59,64,67],[43,50,59,62,67]];
+const PENT=[69,72,74,76,79,81,84,88];
+function init(){if(c)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+  c=new AC();master=c.createGain();master.gain.value=0;const comp=c.createDynamicsCompressor();master.connect(comp);comp.connect(c.destination);
+  bus=c.createGain();const dry=c.createGain();dry.gain.value=.55;bus.connect(dry);dry.connect(master);
+  const conv=c.createConvolver(),len=c.sampleRate*3,buf=c.createBuffer(2,len,c.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.4)}
+  conv.buffer=buf;const wet=c.createGain();wet.gain.value=.6;bus.connect(conv);conv.connect(wet);wet.connect(master);return true}
+function pad(notes,t,dur){notes.forEach((m,i)=>[-7,7].forEach(det=>{const o=c.createOscillator();o.type=i%2?'sine':'triangle';o.frequency.value=mtof(m);o.detune.value=det;
+  const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.02,t+3);g.gain.setValueAtTime(.02,t+dur-3.5);g.gain.linearRampToValueAtTime(0,t+dur);
+  const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=900;o.connect(f);f.connect(g);g.connect(bus);o.start(t);o.stop(t+dur+.1)}))}
+function bell(m,vol){const t=c.currentTime;[[1,1],[2.01,.25],[3.99,.08]].forEach(([r,a])=>{const o=c.createOscillator();o.type='sine';o.frequency.value=mtof(m)*r;
+  const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+2.4);o.connect(g);g.connect(bus);o.start(t);o.stop(t+2.5)})}
+function thump(t,v){const o=c.createOscillator();o.type='sine';o.frequency.setValueAtTime(70,t);o.frequency.exponentialRampToValueAtTime(38,t+.16);
+  const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.connect(g);g.connect(master);o.start(t);o.stop(t+.3)}
+function beat(){if(!on)return;const t=c.currentTime+.05;thump(t,.16);thump(t+.3,.1);timers.push(setTimeout(beat,2400))}
+function next(){if(!on)return;pad(PROG[idx++%4],c.currentTime+.05,11);timers.push(setTimeout(next,8000))}
+function spark(){if(!on)return;bell(PENT[Math.random()*PENT.length|0],.035);timers.push(setTimeout(spark,2200+Math.random()*3500))}
+return{get on(){return on},
+ start(){if(!init())return false;c.resume();on=true;master.gain.cancelScheduledValues(c.currentTime);master.gain.setValueAtTime(master.gain.value,c.currentTime);master.gain.linearRampToValueAtTime(.9,c.currentTime+3);timers.forEach(clearTimeout);timers=[];next();beat();timers.push(setTimeout(spark,1500));return true},
+ stop(){on=false;timers.forEach(clearTimeout);timers=[];if(c){master.gain.cancelScheduledValues(c.currentTime);master.gain.setValueAtTime(master.gain.value,c.currentTime);master.gain.linearRampToValueAtTime(0,c.currentTime+.6)}},
+ tap(){if(!on||!c)return;const n=performance.now();if(n-last<90)return;last=n;bell(PENT[Math.random()*PENT.length|0]+(Math.random()<.3?-12:0),.075)},
+ vis(h){if(!c)return;h?c.suspend():(on&&c.resume())}}})();
+document.addEventListener('visibilitychange',()=>Aud.vis(document.hidden));
+
+/* ---------- ui: sound / lang / theme ---------- */
+const bMusic=$('#bMusic');
+function soundUI(v){bMusic.classList.toggle('off',!v);bMusic.setAttribute('aria-pressed',v)}
+bMusic.addEventListener('click',()=>{if(Aud.on){Aud.stop();soundUI(false)}else{soundUI(Aud.start())}});
+const TITLE={bg:'Цвета Дойнова — Живот и психология в червено',en:'Tsveta Doynova — Life and psychology in red'};
+let lang=store.get('td-lang')==='en'?'en':'bg';
+function setLang(l){lang=l;store.set('td-lang',l);document.documentElement.lang=l;
+  $$('[data-en]').forEach(el=>{if(el.dataset.bg===undefined)el.dataset.bg=el.innerHTML;el.innerHTML=l==='en'?el.dataset.en:el.dataset.bg});
+  $('#bLang').textContent=l==='en'?'BG':'EN';$('#bLang').setAttribute('aria-label',l==='en'?'Превод на български':'Translate to English');
+  document.title=TITLE[l];capIdx=-2;lbShow()}
+$('#bLang').addEventListener('click',()=>setLang(lang==='en'?'bg':'en'));
+function setTheme(t){document.documentElement.dataset.theme=t;store.set('td-theme',t);$('meta[name=theme-color]').content=t==='light'?'#fbf4f1':'#0b0407'}
+setTheme(store.get('td-theme')==='light'?'light':'dark');
+$('#bTheme').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='light'?'dark':'light'));
+
+/* ---------- share (photo: og.jpg) ---------- */
+const sheet=$('#sheet');
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2600)};
+const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+function copy(){const done=()=>toast(lang==='en'?'Link copied':'Линкът е копиран');
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(SITE).then(done,fb);else fb();
+  function fb(){const a=document.createElement('textarea');a.value=SITE;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}}
+function shareText(){return lang==='en'?'Tsveta Doynova — life and psychology in red. Beauty is my cult.':'Цвета Дойнова — живот и психология в червено. Красотата е моя култ.'}
+const PR=[['Facebook','#1877f2','f',(u,t)=>`https://www.facebook.com/sharer/sharer.php?u=${u}`],
+['X','#111','X',(u,t)=>`https://twitter.com/intent/tweet?url=${u}&text=${t}`],
+['WhatsApp','#25d366','W',(u,t)=>`https://wa.me/?text=${t}%20${u}`],
+['Telegram','#229ed9','T',(u,t)=>`https://t.me/share/url?url=${u}&text=${t}`],
+['Viber','#7360f2','V',(u,t)=>`viber://forward?text=${t}%20${u}`],
+['LinkedIn','#0a66c2','in',(u,t)=>`https://www.linkedin.com/sharing/share-offsite/?url=${u}`],
+['Pinterest','#e60023','P',(u,t)=>`https://pinterest.com/pin/create/button/?url=${u}&media=${encodeURIComponent(OG)}&description=${t}`],
+['Messenger','#0084ff','M',(u,t)=>mobile?`fb-messenger://share/?link=${u}`:`https://www.facebook.com/sharer/sharer.php?u=${u}`],
+['Email','#7a7a85','@',(u,t)=>`mailto:?subject=${t}&body=${u}`]];
+async function nativeShare(){
+  try{const r=await fetch('og.jpg'),b=await r.blob(),f=new File([b],'tsveta-doynova.jpg',{type:'image/jpeg'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:shareText(),text:shareText()+' '+SITE});return}
+  }catch(e){if(e&&e.name==='AbortError')return}
+  navigator.share({title:shareText(),text:shareText(),url:SITE}).catch(()=>{})}
+function buildShare(){const u=encodeURIComponent(SITE),t=encodeURIComponent(shareText());
+  let h=PR.map(p=>`<a class="sh" href="${p[3](u,t)}" target="_blank" rel="noopener"><i style="background:${p[1]}">${p[2]}</i>${p[0]}</a>`).join('');
+  h+=`<button class="sh" id="shIG"><i style="background:linear-gradient(45deg,#f9a03f,#e1306c,#833ab4)">IG</i>Instagram</button>`;
+  if(navigator.share)h+=`<button class="sh" id="shNat"><i style="background:var(--red)">⋯</i>${lang==='en'?'With photo':'Със снимка'}</button>`;
+  $('#sg').innerHTML=h;
+  $('#shIG').onclick=()=>{copy();toast(lang==='en'?'Link copied — paste it in Instagram':'Линкът е копиран — постави го в Instagram');setTimeout(()=>window.open('https://www.instagram.com/','_blank','noopener'),900)};
+  const n=$('#shNat');if(n)n.onclick=nativeShare}
+function openShare(){buildShare();sheet.classList.add('show')}
+$('#bShare').addEventListener('click',openShare);$('#bShare2').addEventListener('click',openShare);
+$('#bClose').addEventListener('click',()=>sheet.classList.remove('show'));
+sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.classList.remove('show')});
+$('#bCopy').addEventListener('click',copy);
+
+/* ---------- lightbox ---------- */
+const lb=$('#lb'),lbI=$('#lbI');let li=0;
+function lbShow(){if(!lb.classList.contains('show'))return;const s=SC[li];lbI.src=`s${ID(s.n)}.webp`;lbI.alt=s.alt;$('#lbC').textContent=`${li+1} / ${SC.length}`;
+  [1,-1].forEach(d=>{const m=new Image();m.src=`s${ID(SC[(li+d+SC.length)%SC.length].n)}.webp`})}
+function lbOpen(i){li=i;lb.classList.add('show');document.body.classList.add('lock');lbShow()}
+function lbClose(){lb.classList.remove('show');document.body.classList.remove('lock')}
+function lbMove(d){li=(li+d+SC.length)%SC.length;lbShow()}
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.gi');if(b)lbOpen(+b.dataset.i)});
+$('#grid').addEventListener('pointermove',e=>{const b=e.target.closest('.gi');if(!b)return;const r=b.getBoundingClientRect();b.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');b.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')},{passive:true});
+$('#lbX').onclick=lbClose;$('#lbP').onclick=()=>lbMove(-1);$('#lbN').onclick=()=>lbMove(1);
+lb.addEventListener('click',e=>{if(e.target===lb)lbClose()});
+let sx=0;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)lbMove(dx<0?1:-1)},{passive:true});
+addEventListener('keydown',e=>{if(e.key==='Escape'){sheet.classList.remove('show');lbClose()}if(lb.classList.contains('show')){if(e.key==='ArrowRight')lbMove(1);if(e.key==='ArrowLeft')lbMove(-1)}});
+
+/* ---------- touch fx ---------- */
+const fx=$('#fx');
+function ripple(x,y){const r=document.createElement('i');r.className='rip';r.style.left=x+'px';r.style.top=y+'px';fx.appendChild(r);setTimeout(()=>r.remove(),950);
+  for(let i=0;i<6;i++){const s=document.createElement('b');s.className='sp';const a=Math.random()*6.28,d=30+Math.random()*50;s.style.cssText=`left:${x}px;top:${y}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px`;fx.appendChild(s);setTimeout(()=>s.remove(),1000)}}
+addEventListener('pointerdown',e=>{ripple(e.clientX,e.clientY);Aud.tap()},{passive:true});
+document.addEventListener('pointermove',e=>{const f=e.target.closest&&e.target.closest('.frame');if(!f)return;const b=f.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
+  f.style.setProperty('--mx',x*100+'%');f.style.setProperty('--my',y*100+'%');
+  if(e.pointerType==='mouse'){f.style.setProperty('--tx',((x-.5)*10).toFixed(2)+'deg');f.style.setProperty('--ty',((.5-y)*8).toFixed(2)+'deg')}},{passive:true});
+document.addEventListener('pointerout',e=>{const f=e.target.closest&&e.target.closest('.frame');if(f&&!f.contains(e.relatedTarget)){f.style.removeProperty('--tx');f.style.removeProperty('--ty')}});
+document.addEventListener('pointerdown',e=>{const f=e.target.closest&&e.target.closest('.frame');if(f){f.classList.add('tap');setTimeout(()=>f.classList.remove('tap'),450)}},{passive:true});
+
+/* ---------- canvases ---------- */
+const DPR=Math.min(devicePixelRatio||1,1.5),small=innerWidth<820;
+const sk=$('#sparks'),skc=sk.getContext('2d');let skp=[];
+function sizeCv(c){c.width=c.clientWidth*DPR;c.height=c.clientHeight*DPR}
+const PC=['214,20,44','255,73,96','233,201,138','170,10,30'];
+function initSparks(){sizeCv(sk);skp=Array.from({length:small?24:48},()=>({x:Math.random()*sk.width,y:Math.random()*sk.height,r:(2+Math.random()*4)*DPR,v:(.12+Math.random()*.4)*DPR,ph:Math.random()*6,c:PC[Math.random()*4|0]}))}
+function drawSparks(t){skc.clearRect(0,0,sk.width,sk.height);
+  skp.forEach(p=>{p.y+=p.v;if(p.y>sk.height+8){p.y=-8;p.x=Math.random()*sk.width}const a=.25+.5*Math.abs(Math.sin(t/1100+p.ph));
+  skc.fillStyle=`rgba(${p.c},${a})`;skc.beginPath();skc.ellipse(p.x+Math.sin(t/1400+p.ph)*14*DPR,p.y,p.r,p.r*.55,t/1500+p.ph,0,6.283);skc.fill()})}
+const mt=$('#motes'),mtc=mt.getContext('2d');let mtp=[];
+function initMotes(){sizeCv(mt);mtp=Array.from({length:small?30:60},()=>({x:Math.random()*mt.width,y:Math.random()*mt.height,r:(1+Math.random()*2.6)*DPR,v:(.25+Math.random()*.7)*DPR,ph:Math.random()*6}))}
+function drawMotes(t){mtc.clearRect(0,0,mt.width,mt.height);const l=document.documentElement.dataset.theme==='light';
+  mtc.fillStyle=l?'rgba(200,30,60,.75)':'rgba(255,170,185,.85)';
+  mtp.forEach(p=>{p.y-=p.v;p.x+=Math.sin(t/1200+p.ph)*.5*DPR;if(p.y<-4){p.y=mt.height+4;p.x=Math.random()*mt.width}mtc.beginPath();mtc.arc(p.x,p.y,p.r,0,6.283);mtc.fill()})}
+initSparks();initMotes();
+
+/* ---------- scroll engine ---------- */
+const scenes=$$('.scene');let tops=[],hs=[],vh=innerHeight,lastY=-1,heroOn=true;
+const hero=$('#top'),bar=$('#progBar');
+function measure(){const y=scrollY;vh=innerHeight;scenes.forEach((s,i)=>{const r=s.getBoundingClientRect();tops[i]=r.top+y;hs[i]=r.height});lastY=-1;initSparks();initMotes()}
+const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.target.dataset.bg){e.target.style.setProperty('--img',`url(${e.target.dataset.bg})`);near.unobserve(e.target)}}),{rootMargin:'150% 0px'});
+scenes.forEach(s=>near.observe(s));
+function update(){const y=scrollY;
+  scenes.forEach((s,i)=>{const top=tops[i]-y,start=vh*.55;let p=(start-top)/(start+hs[i]-vh);p=Math.min(1,Math.max(0,p));
+    const vis=top<vh*1.2&&top+hs[i]>-vh*.2;if(vis!==s._v){s._v=vis;s.classList.toggle('vis',vis)}
+    if(vis&&Math.abs(p-(s._p===undefined?-1:s._p))>.0006){s._p=p;s.style.setProperty('--p',p.toFixed(4))}});
+  const hp=Math.min(1,Math.max(0,y/vh));hero.style.setProperty('--hp',hp.toFixed(3));heroOn=hp<1;
+  bar.style.transform=`scaleX(${Math.min(1,y/Math.max(1,document.documentElement.scrollHeight-vh)).toFixed(4)})`}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(measure,200)});
+addEventListener('load',()=>setTimeout(measure,300));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout(measure,100));
+const sunS=$('#s7');
+function tick(t){const y=scrollY;
+  if(y!==lastY){const dy=y-lastY;lastY=y;update();if(lastY>=0&&!drag)vel+=Math.max(-3,Math.min(3,dy*.02))}
+  if(heroOn){if(!drag){vel+=(auto-vel)*.04}ang+=drag?0:vel;ring.style.transform=`rotateX(-7deg) rotateY(${ang.toFixed(2)}deg)`;if(!RM)drawSparks(t)}
+  if(sunS&&sunS._v&&!RM)drawMotes(t);
+  if(reelPlaying)capSync();
+  requestAnimationFrame(tick)}
+
+/* ---------- reveal, counters ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,to=+el.dataset.to;if(RM){return}
+  const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1600),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=v+'+';if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+$$('.n[data-to]').forEach(el=>cio.observe(el));
+
+/* ---------- reel: video + live captions (bilingual) ---------- */
+const REEL={sl:2.6,tph:28.6,
+ bg:['Красотата е моя култ','Червеното съм АЗ','Цветът на истината и страстта','В свят на отражения — автентичност','Контрастът е моята същност','Посока и вдъхновение','Страст във всичките ѝ проявления','30+ години живот и стил в червено','16+ години психолог','∞ страст към красотата','Да откриеш себе си — и да го защитиш'],
+ en:['Beauty is my cult','Red is who I am','The colour of truth and passion','In a world of reflections — authenticity','Contrast is my essence','Direction and inspiration','Passion in all its forms','30+ years of life and style in red','16+ years as a psychologist','∞ passion for beauty','To find yourself — and defend it']};
+const rv=$('#reel'),dev=$('#dev'),cap=$('#cap'),outro=$('#outro');let reelPlaying=false,capIdx=-2;
+function capSync(){const t=rv.currentTime;
+  if(t>=REEL.tph+.4){if(capIdx!==-1){capIdx=-1;cap.classList.remove('on');outro.classList.add('on')}return}
+  outro.classList.remove('on');
+  const i=Math.min(REEL.bg.length-1,Math.floor(t/REEL.sl)),lt=t-i*REEL.sl,show=lt>.3&&lt<REEL.sl-.15;
+  if(i!==capIdx){capIdx=i;cap.textContent=REEL[lang][i]}
+  cap.classList.toggle('on',show)}
+if(rv){
+  rv.addEventListener('play',()=>{reelPlaying=true;dev.classList.remove('paused')});
+  rv.addEventListener('pause',()=>{reelPlaying=false});
+  rv.addEventListener('seeked',capSync);
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rv.play().catch(()=>{})}else if(!dev._manual){rv.pause()}}),{threshold:.3}).observe(rv);
+  dev.addEventListener('click',()=>{if(rv.paused){dev._manual=false;rv.play().catch(()=>{})}else{dev._manual=true;rv.pause();dev.classList.add('paused')}});
+}
+requestAnimationFrame(tick);
+
+/* ---------- gate ---------- */
+setLang(lang);
+const gate=$('#gate');
+function enter(snd){document.body.classList.remove('lock');document.body.classList.add('go');gate.classList.add('open');
+  if(snd)soundUI(Aud.start());else soundUI(false);setTimeout(()=>gate.remove(),1400);measure();scrollTo({top:0,behavior:'instant'})}
+$('#enter').addEventListener('click',()=>enter(true));
+$('#enterQuiet').addEventListener('click',()=>enter(false));
+measure();
+})();
+</script>
+</body>
+</html>
